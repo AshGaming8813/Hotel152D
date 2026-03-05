@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hotel 152-D | Luxury Stop for Every Traveller</title>
+    <meta name="description" content="Premium hotel and restaurant on highway route near Narnaul, Haryana. Experience comfort, delicious food, and luxury.">
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Buttons -->
+    <div class="floating-buttons" id="floatingBtns">
+        <a href="https://wa.me/xxx" class="float-btn wapp" title="WhatsApp Order"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+xxx" class="float-btn call" title="Call"><i class="fas fa-phone"></i></a>
+        <a href="#location" class="float-btn nav" title="Navigate"><i class="fas fa-map-marker-alt"></i></a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <h2>The Hotel 152-D</h2>
+            <span>थे होटल 152-डी</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#gallery">Gallery</a>
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+        </div>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Traveller Mode Prompt (Hidden by default) -->
+    <div id="travellerModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-btn" onclick="closeTraveller()">&times;</span>
+            <h3>🚗 Traveller Mode</h3>
+            <p>Are you on the highway? Pre-order your meal and it will be ready when you arrive!</p>
+            <div id="distanceInfo"></div>
+            <button class="gold-btn btn-full" onclick="startTravellerMode()">I am on Highway</button>
+        </div>
+    </div>
+
+    <!-- Order On Table Modal -->
+    <div id="tableOrderModal" class="modal">
+        <div class="modal-content glass-card table-order">
+            <span class="close-btn" onclick="closeTableOrder()">&times;</span>
+            <div id="step1">
+                <h3>🍽 Order on Table</h3>
+                <input type="number" id="tableNum" placeholder="Enter Table Number (e.g. 5)" class="glass-input">
+                <button class="gold-btn btn-full" onclick="nextTableStep()">Start Ordering</button>
+            </div>
+            <div id="step2" style="display:none;">
+                <h3>Menu Selection (Table <span id="displayTableNum"></span>)</h3>
+                <div class="mini-menu">
+                    <!-- Insert list of items here... -->
+                    <p>Redirecting to digital menu...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg" id="hero-3d-container"></div>
+        <div class="hero-content glass-card">
+            <h1 class="hero-title">Luxury Stop for Every Traveller</h1>
+            <p class="hero-subtitle">Comfort Stay • Delicious Food • Premium Experience</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="gold-btn btn-glow"><i class="fas fa-utensils"></i> Order Food</a>
+                <a href="#rooms" class="dark-btn"><i class="fas fa-bed"></i> Book Room</a>
+                <button class="gold-btn" onclick="openTableOrder()"><i class="fas fa-chair"></i> Reserve Table</button>
+                <a href="#location" class="dark-btn"><i class="fas fa-map"></i> Navigate to Hotel</a>
+            </div>
+            <div class="traveller-opt-container" style="margin-top: 1.5rem;">
+                <button class="glass-btn btn-pulse" onclick="document.getElementById('travellerModal').style.display='flex'">
+                    <i class="fas fa-car"></i> I am on Highway
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="offers-section">
+        <div class="container">
+            <h2 class="section-title">Exclusive Offers</h2>
+            <div class="offers-grid">
+                <div class="offer-card glass-card">
+                    <div class="offer-icon">🔥</div>
+                    <h3>Traveller Special Meal</h3>
+                    <p>Quick thali ready in 10 mins. Free tea for drivers.</p>
+                </div>
+                <div class="offer-card glass-card">
+                    <div class="offer-icon">👨‍👩‍👧</div>
+                    <h3>Family Dinner Combo</h3>
+                    <p>Flat 15% off on bills above ₹1500.</p>
+                </div>
+                <div class="offer-card glass-card">
+                    <div class="offer-icon">🛏</div>
+                    <h3>Stay + Dinner Package</h3>
+                    <p>Complimentary dinner when you book a Deluxe room.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Food Suggestion -->
+    <section class="ai-suggestion">
+         <div class="container">
+            <div class="ai-box glass-card">
+                <h2>🧠 What's your mood today?</h2>
+                <div class="mood-selectors">
+                    <button class="mood-btn" onclick="suggestFood('hungry')">🍛 Hungry Traveller</button>
+                    <button class="mood-btn" onclick="suggestFood('family')">👨‍👩‍👧 Family Dinner</button>
+                    <button class="mood-btn" onclick="suggestFood('tea')">☕ Tea Break</button>
+                </div>
+                <div id="aiResult" class="ai-result"></div>
+            </div>
+         </div>
+    </section>
+
+    <!-- Restaurant Menu -->
+    <section id="menu" class="menu-section parallax-bg">
+        <div class="container">
+            <h2 class="section-title">Our Restaurant Menu</h2>
+            <!-- Categories -->
+            <div class="menu-categories">
+                <span class="active">All</span>
+                <span>Indian Meals</span>
+                <span>Tandoori</span>
+                <span>Drinks</span>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Card 1 -->
+                <div class="menu-card 3d-card glass-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80" alt="Dal Makhani">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Dal Makhani</h3>
+                        <p class="desc">Slow-cooked creamy black lentils</p>
+                        <div class="price-row">
+                            <span class="price">₹180</span>
+                            <button class="gold-btn btn-small">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="menu-card 3d-card glass-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1628294895950-9805252327bc?w=400&q=80" alt="Paneer Tikka">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Paneer Tikka</h3>
+                        <p class="desc">Charcoal grilled cottage cheese</p>
+                        <div class="price-row">
+                            <span class="price">₹220</span>
+                            <button class="gold-btn btn-small">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="menu-card 3d-card glass-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f39ce9b1?w=400&q=80" alt="Indian Thali">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Special Thali</h3>
+                        <p class="desc">Complete meal with 2 sabzi, dal, rice, roti</p>
+                        <div class="price-row">
+                            <span class="price">₹250</span>
+                            <button class="gold-btn btn-small">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Booking -->
+    <section id="rooms" class="rooms-section">
+        <div class="container">
+            <h2 class="section-title">Luxury Accommodation</h2>
+            <div class="rooms-grid">
+                <!-- Room 1 -->
+                <div class="room-card glass-card">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80" alt="Deluxe Room">
+                    <div class="room-details">
+                        <h3>Deluxe Room 🏨</h3>
+                        <div class="facilities">
+                            <span><i class="fas fa-wifi"></i> Free WiFi</span>
+                            <span><i class="fas fa-tv"></i> Smart TV</span>
+                            <span><i class="fas fa-snowflake"></i> AC</span>
+                        </div>
+                        <div class="room-bottom">
+                            <span class="price">₹1500 / night</span>
+                            <button class="gold-btn" onclick="openBooking('Deluxe Room')">Book Room</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Room 2 -->
+                <div class="room-card glass-card">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Family Room">
+                    <div class="room-details">
+                        <h3>Family Room 🏨</h3>
+                        <div class="facilities">
+                            <span><i class="fas fa-bed"></i> 2 Double Beds</span>
+                            <span><i class="fas fa-couch"></i> Sofa</span>
+                        </div>
+                        <div class="room-bottom">
+                            <span class="price">₹2500 / night</span>
+                            <button class="gold-btn" onclick="openBooking('Family Room')">Book Room</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content glass-card form-container">
+            <span class="close-btn" onclick="closeBooking()">&times;</span>
+            <h3>Book <span id="roomNameLabel"></span></h3>
+            <form id="bookingForm">
+                <input type="text" id="bname" placeholder="Name" required class="glass-input">
+                <input type="tel" id="bphone" placeholder="Phone Number" required class="glass-input">
+                <input type="date" id="bcheckin" placeholder="Check-in Date" required class="glass-input">
+                <input type="date" id="bcheckout" placeholder="Check-out Date" required class="glass-input">
+                <input type="number" id="bguests" placeholder="Number of Guests" required class="glass-input">
+                <button type="button" class="gold-btn btn-full" onclick="submitBooking()"><i class="fab fa-whatsapp"></i> Book via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3D Gallery -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">3D Gallery & Virtual Tour</h2>
+            <div class="gallery-carousel">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600010531514-df3110eac95b?w=600&q=80" alt="Hotel View"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Dining Area"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Food"></div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="dark-btn"><i class="fas fa-vr-cardboard"></i> View 360° Virtual Tour</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location-section">
+        <div class="container">
+            <div class="location-card glass-card">
+                <div class="loc-info">
+                    <h2>Visit The Hotel 152-D</h2>
+                    <p>Perfect stop for travellers on the highway near Narnaul.</p>
+                    <div class="buttons">
+                        <a href="https://maps.google.com" target="_blank" class="gold-btn"><i class="fas fa-map-marker-alt"></i> Open in Maps</a>
+                        <a href="tel:+xxx" class="dark-btn"><i class="fas fa-phone"></i> Call Now</a>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <!-- Google Map iframe placeholder -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1d111584.21277103632!2d75.95758872011036!3d28.05041063643729!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3912b7a8a186d34b%3A0xe54ef92c7d9bc672!2sNarnaul%2C%20Haryana!5e0!3m2!1sen!2sin!4v1709400000000!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>The Hotel 152-D</h3>
+                <p>थे होटल 152-डी</p>
+                <p class="desc">A premium luxury destination for food and stay.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="#menu">Menu</a>
+                <a href="#rooms">Rooms</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Highway NH-xx, Narnaul, Haryana</p>
+                <p><i class="fas fa-phone"></i> +91 99999 99999</p>
+                <p><i class="fas fa-clock"></i> 24x7 Open</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-google"></i> Reviews</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 The Hotel 152-D. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Three.js for Background Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Vanilla Tilt for cards -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
